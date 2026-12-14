@@ -21,6 +21,10 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
+## 本地 Docker 使用指南
+
+Windows + QEMU 环境的日常启动、访问地址、后台转发、数据库迁移和故障排查，请查看 [Windows 下 QEMU Docker 日常使用指南](docs/windows-qemu-docker-guide.md)。
+
 ## Description
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.

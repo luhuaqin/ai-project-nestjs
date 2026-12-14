@@ -1,6 +1,6 @@
 // src/post/post.service.ts
 
-import { Injectable } from '@nestjs/common'
+import { BadRequestException, Injectable } from '@nestjs/common'
 import { PrismaService } from '../prisma/prisma.service.js'
 import { CreatePostDto } from './dto/create-post.dto.js'
 import { UpdatePostDto } from './dto/update-post.dto.js'
@@ -43,8 +43,11 @@ import { QueryPostDto } from './dto/query-post.dto.js'
       const where: any = {}
 
       // published 过滤：精确匹配
-      if (query.published) {
-        where.published = Boolean(query.published)
+      if (query.published !== undefined) {
+        if (query.published !== 'true' && query.published !== 'false') {
+          throw new BadRequestException('published 必须为 true 或 false')
+        }
+        where.published = query.published === 'true'
       }
       
       const [total, list] = await this.prisma.$transaction([

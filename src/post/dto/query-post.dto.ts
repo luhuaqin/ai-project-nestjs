@@ -3,5 +3,5 @@ export class QueryPostDto {
   page?: string
   // 默认10
   pageSize?: string
-  published?: boolean
+  published?: string
 }
